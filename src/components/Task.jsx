@@ -1,18 +1,21 @@
-import { useState } from 'react';
-
+import { useState } from "react";
+import { formatDistanceToNow } from "date-fns";
+import { ru } from "date-fns/locale";
 function Task({ task, onToggle, onDelete, onSave }) {
   const [editing, setEditing] = useState(false);
   const [value, setValue] = useState(task.description);
 
   function handleKeyDown(event) {
-    if (event.key === 'Enter' && value.trim()) {
+    if (event.key === "Enter" && value.trim()) {
       onSave(task.id, value.trim());
       setEditing(false);
     }
   }
 
   return (
-    <li className={`${task.completed ? 'completed' : ''} ${editing ? 'editing' : ''}`}>
+    <li
+      className={`${task.completed ? "completed" : ""} ${editing ? "editing" : ""}`}
+    >
       <div className="view">
         <input
           className="toggle"
@@ -22,7 +25,13 @@ function Task({ task, onToggle, onDelete, onSave }) {
         />
 
         <label>
-          <span className="description">{task.description}</span>
+          <span className="description">
+            {task.description},{" "}
+            {formatDistanceToNow(task.createdAt, {
+              addSuffix: true,
+              locale: ru,
+            })}
+          </span>
         </label>
 
         <button
@@ -43,7 +52,7 @@ function Task({ task, onToggle, onDelete, onSave }) {
         <input
           className="edit"
           value={value}
-          onChange={event => setValue(event.target.value)}
+          onChange={(event) => setValue(event.target.value)}
           onKeyDown={handleKeyDown}
           autoFocus
         />
