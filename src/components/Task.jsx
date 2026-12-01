@@ -25,9 +25,9 @@ function Task({ task, onToggle, onDelete, onSave }) {
         />
 
         <label>
-          <span className="description">
-            {task.description},{" "}
-            {formatDistanceToNow(task.createdAt, {
+          <span className="description">{task.description}</span>
+          <span className="created">
+            {formatDistanceToNow(new Date(task.createdAt), {
               addSuffix: true,
               locale: ru,
             })}
