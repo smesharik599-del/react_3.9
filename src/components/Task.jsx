@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { formatDistanceToNow } from "date-fns";
 import { ru } from "date-fns/locale";
-function Task({ task, onToggle, onDelete, onSave }) {
+function Task({
+  task = () => {},
+  onToggle = () => {},
+  onDelete = () => {},
+  onSave = () => {},
+}) {
   const [editing, setEditing] = useState(false);
   const [value, setValue] = useState(task.description);
 

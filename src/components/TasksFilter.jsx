@@ -1,12 +1,12 @@
-function TasksFilter({ filter, onFilterChange }) {
-  const filters = ['All', 'Active', 'Completed'];
+function TasksFilter({ filter = "All", onFilterChange = () => {} }) {
+  const filters = ["All", "Active", "Completed"];
 
   return (
     <ul className="filters">
-      {filters.map(item => (
+      {filters.map((item) => (
         <li key={item}>
           <button
-            className={filter === item ? 'selected' : ''}
+            className={filter === item ? "selected" : ""}
             onClick={() => onFilterChange(item)}
           >
             {item}

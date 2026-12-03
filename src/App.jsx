@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 
+import { useEffect } from "react";
 import TaskList from "./components/TaskList";
 import NewTaskForm from "./components/NewTaskForm";
 import Footer from "./components/Footer";
@@ -26,6 +27,19 @@ function App() {
       createdAt: new Date(),
     },
   ]);
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/todos")
+      .then((response) => response.json())
+      .then((data) =>
+        data.map((item) => ({
+          id: item.id,
+          description: item.title,
+          completed: item.completed,
+          createdAt: new Date(),
+        })),
+      )
+      .then((mappedTasks) => setTasks(mappedTasks));
+  }, []);
 
   const [filter, setFilter] = useState("All");
 

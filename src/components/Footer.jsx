@@ -1,23 +1,20 @@
-import TasksFilter from './TasksFilter';
+import TasksFilter from "./TasksFilter";
 
-function Footer({ tasks, onClearCompleted, filter, onFilterChange }) {
-  const activeCount = tasks.filter(task => !task.completed).length;
+function Footer({
+  tasks = [],
+  onClearCompleted = () => {},
+  filter = "All",
+  onFilterChange = () => {},
+}) {
+  const activeCount = tasks.filter((task) => !task.completed).length;
 
   return (
     <footer className="footer">
-      <span className="todo-count">
-        {activeCount} items left
-      </span>
+      <span className="todo-count">{activeCount} items left</span>
 
-      <TasksFilter
-        filter={filter}
-        onFilterChange={onFilterChange}
-      />
+      <TasksFilter filter={filter} onFilterChange={onFilterChange} />
 
-      <button
-        className="clear-completed"
-        onClick={onClearCompleted}
-      >
+      <button className="clear-completed" onClick={onClearCompleted}>
         Clear completed
       </button>
     </footer>
